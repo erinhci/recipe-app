@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.45.1",
+    "date": "2026-12-10",
+    "notes": [
+      "Settings has Download my kitchen: one file with your recipes, notes, cook log and photos"
+    ]
+  },
+  {
     "version": "0.45.0",
     "date": "2026-10-24",
     "notes": [

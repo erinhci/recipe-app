@@ -14,6 +14,7 @@ import Scene from '../components/Scene'
 import { Link } from 'react-router-dom'
 import { useKitchenPeople } from '../lib/useKitchen'
 import { THEMES, getTheme, setTheme } from '../lib/theme'
+import { downloadKitchen } from '../lib/exportKitchen'
 import { saveMyMember } from '../lib/avatars'
 
 const timeFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
@@ -67,6 +68,7 @@ export default function Settings() {
   const online = useOnline()
   const [inviteLink, setInviteLink] = useState('')
   const [theme, setThemeState] = useState(getTheme)
+  const [exporting, setExporting] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
@@ -290,6 +292,29 @@ export default function Settings() {
           </details>
         </div>
       </details>
+
+      <div className="settings-export">
+        <button
+          className="btn btn-secondary"
+          type="button"
+          disabled={exporting}
+          onClick={async () => {
+            setExporting(true)
+            setMessage('Gathering your recipes and photos…')
+            try {
+              const data = await downloadKitchen((n, total) => setMessage(`Gathering photos, ${n} of ${total}…`))
+              setMessage(data.missing_photos ? `Downloaded. ${data.missing_photos} photos weren’t on this phone; connect and try again to include them.` : 'Downloaded your kitchen.')
+            } catch {
+              setMessage('That download didn’t work. Try again.')
+            } finally {
+              setExporting(false)
+            }
+          }}
+        >
+          Download my kitchen
+        </button>
+        <p className="hint">One file with your recipes, notes, cook log and photos. It stays on this phone.</p>
+      </div>
 
       <p role="status">{message}</p>
       {error && (

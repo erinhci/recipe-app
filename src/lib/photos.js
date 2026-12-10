@@ -145,7 +145,7 @@ export async function removeMealPhotos(photos) {
 
 // Downloads a photo this phone doesn't have yet (one at a time per photo).
 const downloads = new Map()
-function download(photo) {
+export function download(photo) {
   if (!downloads.has(photo.id)) {
     const job = (async () => {
       const { data, error } = await supabase.storage.from(PHOTO_BUCKET).download(photo.path)

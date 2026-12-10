@@ -2431,3 +2431,6 @@ h1, h2, .recipe-card-photo.is-empty, .podium-photo,
 }
 h1, .stat-value, .bu-number, .is-top .im-number, .timer-clock, .pie-pct { letter-spacing: -0.02em; }
 h2 { letter-spacing: -0.01em; }
+
+.settings-export { margin-top: var(--space-6); }
+.settings-export .hint { margin: var(--space-2) 0 0; }
