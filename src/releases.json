@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.51.0",
+    "date": "2026-12-22",
+    "notes": [
+      "Recipes shows your recipes as plates on the table, two to a row, with each photo set into the plate"
+    ]
+  },
+  {
     "version": "0.50.0",
     "date": "2026-12-22",
     "notes": [

@@ -206,13 +206,15 @@ export default function Library() {
             {shown.map((recipe) => (
               <li key={recipe.id}>
                 <Link className="recipe-card" to={`/recipe/${recipe.id}`}>
-                  {recipe.photo ? (
-                    <PhotoImg photo={recipe.photo} alt="" className="recipe-card-photo" />
-                  ) : (
-                    <span className="recipe-card-photo is-empty" aria-hidden="true">
-                      {recipe.title.trim().charAt(0).toUpperCase()}
-                    </span>
-                  )}
+                  <span className="plate" aria-hidden="true">
+                    {recipe.photo ? (
+                      <PhotoImg photo={recipe.photo} alt="" className="recipe-card-photo" />
+                    ) : (
+                      <span className="recipe-card-photo is-empty">
+                        {recipe.title.trim().charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                  </span>
                   <span className="recipe-card-text">
                     <span className="recipe-card-title">{recipe.title}</span>
                     <span className="recipe-card-meta">
