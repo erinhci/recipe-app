@@ -32,6 +32,7 @@
   --me: var(--color-text);
   --me-ink: var(--color-bg);
   --me-line: var(--color-text);
+  --me-nav: var(--terracotta-300);  /* the selected tab on the espresso tab bar */
   color-scheme: light dark;
 
   /* Design system v2, batch 1: the warm neutrals (docs/design-system).
@@ -60,6 +61,7 @@
 
   --color-bg: var(--neutral-50);         /* warm paper */
   --color-surface: var(--neutral-25);
+  --color-input: var(--neutral-25);      /* inside text inputs, selects and text areas */
   --color-subtle: var(--neutral-100);    /* grouped areas, secondary buttons, notices */
   --color-subtle-hover: #e7e0d7;         /* keeps muted text at 4.5:1 */
   --color-text: var(--neutral-850);      /* espresso */
@@ -183,6 +185,7 @@
   :root:not([data-theme='light']) {
     --color-bg: var(--neutral-900);        /* warm charcoal */
     --color-surface: var(--neutral-800);
+    --color-input: var(--neutral-850);
     --color-subtle: var(--neutral-850);
     --color-subtle-hover: var(--neutral-750);
     --color-text: var(--neutral-75);
@@ -199,6 +202,7 @@
 :root[data-theme='dark'] {
     --color-bg: var(--neutral-900);        /* warm charcoal */
     --color-surface: var(--neutral-800);
+    --color-input: var(--neutral-850);
     --color-subtle: var(--neutral-850);
     --color-subtle-hover: var(--neutral-750);
     --color-text: var(--neutral-75);
@@ -316,7 +320,7 @@ textarea {
   min-height: var(--target);
   min-width: var(--target);
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   /* Main buttons are filled with your color, with its ink on top (at
      least 4.5:1 on every color). The edge uses the stroke shade so the
      button's shape reads at 3:1 on the page. Before a color is picked it
@@ -397,8 +401,8 @@ textarea {
   min-height: var(--target);
   padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  background: var(--color-input);
 }
 .field input:focus,
 .field input:focus-within,
@@ -479,12 +483,14 @@ textarea {
   font-size: var(--text-sm);
 }
 
-/* Bottom navigation: a floating capsule with a frosted surface (90% of
-   the card color, so labels keep contrast over anything behind it). The
-   current tab sits in a pill tinted with your color with an edge in your
-   stroke shade (3:1), a bolder name and aria-current, so it isn't told by
-   tint alone. --nav-height is the room it takes, gap included. */
+/* Bottom navigation: a floating espresso capsule, the same in light and
+   dark (design system v2: nav-bg). Labels are --nav-text (8.9:1 light,
+   6.4:1 dark). The current tab sits in a pill of your color's light 300
+   step, which reaches 3:1 on espresso for every glaze (the 500 steps
+   don't), with charcoal text on it, a bolder name and aria-current, so
+   it isn't told by color alone. --nav-height is the room it takes. */
 .bottom-nav {
+  --nav-text: var(--neutral-250);
   position: fixed;
   left: 12px;
   right: 12px;
@@ -494,17 +500,16 @@ textarea {
   height: 60px;
   box-sizing: border-box;
   padding: var(--space-1);
-  border: 1px solid var(--color-divider);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.35);
+  background: var(--neutral-850);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
   z-index: 10;
 }
-@media (prefers-reduced-transparency: reduce) {
-  .bottom-nav { background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .bottom-nav { --nav-text: var(--neutral-300); box-shadow: 0 0 0 1px var(--neutral-750), 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
 }
+:root[data-theme='dark'] .bottom-nav { --nav-text: var(--neutral-300); box-shadow: 0 0 0 1px var(--neutral-750), 0 10px 30px -10px rgba(0, 0, 0, 0.6); }
 .bottom-nav ul {
   display: flex;
   gap: var(--space-1);
@@ -530,19 +535,18 @@ textarea {
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
-  color: var(--color-text-muted);
+  color: var(--nav-text);
   text-decoration: none;
   font-weight: var(--weight-semibold);
 }
-.bottom-nav a:hover { color: var(--color-text); background: color-mix(in srgb, var(--color-text) 6%, transparent); }
+.bottom-nav a:hover { color: var(--neutral-0); background: rgba(255, 255, 255, 0.08); }
 .bottom-nav a .icon { width: 20px; height: 20px; }
 .nav-me { box-sizing: border-box; display: flex; justify-content: center; width: 22px; height: 22px; overflow: hidden; border-radius: var(--radius-pill); }
 .nav-me-drawing { display: block; flex: none; margin-top: 1px; }
 .bottom-nav a[aria-current='page'] {
-  color: var(--color-text);
+  color: var(--neutral-900);
   font-weight: var(--weight-bold);
-  background: color-mix(in srgb, var(--me) 16%, var(--color-surface));
-  border-color: var(--me-line);
+  background: var(--me-nav);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -753,8 +757,8 @@ textarea {
   min-height: var(--target);
   padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  background: var(--color-input);
   resize: vertical;
 }
 
@@ -1394,7 +1398,7 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
 .settings-row[open] > summary .chev { transform: rotate(180deg); }
 .settings-row[open] > summary { border-bottom: 0; }
 .row-body { padding: 0 0 var(--space-4); border-bottom: 1px solid var(--color-divider); }
-.row-select { min-height: var(--target); padding: 0 var(--space-3); border: 2px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-weight: var(--weight-regular); }
+.row-select { min-height: var(--target); padding: 0 var(--space-3); border: 2px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); font-weight: var(--weight-regular); }
 .settings-end { margin-top: var(--space-10); }
 
 /* Add a recipe: one smart field, then sources as tiles */
@@ -1406,8 +1410,8 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
   min-height: 132px;
   padding: var(--space-3) var(--space-16) var(--space-3) var(--space-4);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  background: var(--color-input);
   resize: vertical;
 }
 .smart-field textarea:focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
@@ -1566,6 +1570,13 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
   --fill-violet: linear-gradient(180deg, var(--cook-violet), color-mix(in srgb, var(--cook-violet) 84%, #000));
   --fill-orange: linear-gradient(180deg, color-mix(in srgb, var(--cook-orange) 86%, #fff), var(--cook-orange));
   --me-fill: linear-gradient(180deg, color-mix(in srgb, var(--me) 86%, #fff), var(--me));
+  /* Each color's light step, for the selected tab on the espresso bar
+     (the same in both themes, since the bar is). */
+  --nav-berry: var(--terracotta-300);
+  --nav-green: var(--celadon-300);
+  --nav-orange: var(--saffron-300);
+  --nav-ocean: var(--cobalt-300);
+  --nav-violet: var(--plum-300);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -1629,8 +1640,8 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
     --line-ocean: var(--cobalt-300);
     --line-violet: var(--plum-300);
   }
-/* Icons in the tab bar and on gray buttons are drawn in your color. */
-.bottom-nav .icon,
+/* Icons on gray buttons are drawn in your color. The tab bar's follow
+   its labels. */
 .btn-secondary .icon { color: var(--me-line); }
 
 .avatar-face,

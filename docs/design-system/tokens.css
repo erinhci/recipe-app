@@ -68,6 +68,7 @@
   --bg: var(--neutral-50);
   --surface: var(--neutral-25);
   --field: var(--neutral-100);
+  --field-hover: #e7e0d7;
   --input-bg: var(--neutral-25);
   --text: var(--neutral-850);
   --text-muted: var(--neutral-500);
@@ -130,6 +131,7 @@
   --bg: var(--neutral-900);
   --surface: var(--neutral-800);
   --field: var(--neutral-850);
+  --field-hover: var(--neutral-750);
   --input-bg: var(--neutral-850);
   --text: var(--neutral-75);
   --text-muted: var(--neutral-300);
@@ -255,7 +257,7 @@
 .subheading { font-family: var(--font-sans); font-size: 20px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
 .card-title { font-family: var(--font-sans); font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
 .plate-title { font-family: var(--font-sans); font-size: 15px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
-.cook-step { font-family: var(--font-sans); font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
+.cook-step { font-family: var(--font-sans); font-size: 30px; line-height: 1.35; font-weight: 600; letter-spacing: -0.03em; }
 .amount { font-family: var(--font-sans); font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
 .lead { font-family: var(--font-sans); font-size: 16px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }
 .body { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }

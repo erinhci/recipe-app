@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.50.0",
+    "date": "2026-12-22",
+    "notes": [
+      "The tab bar is a dark espresso bar, and the tab you’re on lights up in your color",
+      "Buttons are fully rounded, and text fields have softer corners"
+    ]
+  },
+  {
     "version": "0.49.0",
     "date": "2026-12-22",
     "notes": [

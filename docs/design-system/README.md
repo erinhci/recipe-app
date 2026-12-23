@@ -1,4 +1,4 @@
-<!-- Copy of the Our Kitchen design system v2 (https://claude.ai/artifact/74nMW9Q9JHZBVAYrUaAESK, version 1797411346-257b). Edit the design system there, then copy tokens.json, tokens.css, and this file here again. -->
+<!-- Copy of the Our Kitchen design system v2 (https://claude.ai/artifact/74nMW9Q9JHZBVAYrUaAESK, version 1797993343-fe94). Edit the design system there, then copy tokens.json, tokens.css, and this file here again. -->
 
 Our Kitchen is a shared recipe app for two people who cook together. The look is a set of glazed ceramics on warm paper: plates hold the food photos, each cook owns one glaze color, and everything else stays quiet so the food leads.
 
@@ -37,7 +37,7 @@ Our Kitchen is a shared recipe app for two people who cook together. The look is
 
 - One family, the device's system font: `font-sans`. Hierarchy comes from size, weight, and tracking.
 - Use the type styles: `title` on screen titles, `display` for the home title and big stats, `heading` and `subheading` for sections, `card-title` and `plate-title` for recipe names, `body` and `lead` for text, `label`, `chip`, `button`, `meta`, `eyebrow`, and `caption` for the small parts.
-- Cook mode goes bigger because the phone sits on the counter: `cook-step` at 24px and `display-xl` for the step number.
+- Cook mode goes bigger because the phone sits on the counter: `cook-step` at 30px and `display-xl` for the step number.
 - Anything that counts or ticks (timers, stats, amounts, step numbers) uses tabular numbers (`font-variant-numeric: tabular-nums`) so digits don't jump.
 - Tracking tightens as type grows: `tracking-tightest` at 38px and up, `tracking-tighter` from 30px, `tracking-snug` on headings.
 - `text-12` is the smallest UI text. `text-11` is only for tab labels, and `text-10` only for share cards, which export at three times the size.
