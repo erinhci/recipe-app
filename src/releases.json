@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.52.0",
+    "date": "2026-12-22",
+    "notes": [
+      "In cook mode, the step you’re on sits on a block of your color, with amounts and times underlined so you can spot them from the counter"
+    ]
+  },
+  {
     "version": "0.51.0",
     "date": "2026-12-22",
     "notes": [

@@ -33,6 +33,9 @@
   --me-ink: var(--color-bg);
   --me-line: var(--color-text);
   --me-nav: var(--terracotta-300);  /* the selected tab on the espresso tab bar */
+  --me-ground: var(--terracotta-700); /* cook mode's step block */
+  --on-me-ground: var(--neutral-0);
+  --cook-mark: rgba(255, 255, 255, 0.7);
   color-scheme: light dark;
 
   /* Design system v2, batch 1: the warm neutrals (docs/design-system).
@@ -1619,6 +1622,13 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
   --nav-orange: var(--saffron-300);
   --nav-ocean: var(--cobalt-300);
   --nav-violet: var(--plum-300);
+  /* The block behind cook mode's step: each glaze's 700 step in light
+     mode, its 300 step at 16% over charcoal in dark mode. */
+  --ground-berry: var(--terracotta-700);
+  --ground-green: var(--celadon-700);
+  --ground-orange: var(--saffron-700);
+  --ground-ocean: var(--cobalt-700);
+  --ground-violet: var(--plum-700);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -1636,6 +1646,14 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
     --fill-green: linear-gradient(180deg, color-mix(in srgb, var(--cook-green) 86%, #fff), var(--cook-green));
     --fill-ocean: linear-gradient(180deg, color-mix(in srgb, var(--cook-ocean) 86%, #fff), var(--cook-ocean));
     --fill-violet: linear-gradient(180deg, color-mix(in srgb, var(--cook-violet) 86%, #fff), var(--cook-violet));
+    --ground-berry: color-mix(in srgb, var(--terracotta-300) 16%, var(--neutral-900));
+    --ground-green: color-mix(in srgb, var(--celadon-300) 16%, var(--neutral-900));
+    --ground-orange: color-mix(in srgb, var(--saffron-300) 16%, var(--neutral-900));
+    --ground-ocean: color-mix(in srgb, var(--cobalt-300) 16%, var(--neutral-900));
+    --ground-violet: color-mix(in srgb, var(--plum-300) 16%, var(--neutral-900));
+    --me-ground: color-mix(in srgb, var(--terracotta-300) 16%, var(--neutral-900));
+    --on-me-ground: var(--neutral-75);
+    --cook-mark: var(--me);
   }
 }
 :root[data-theme='dark'] {
@@ -1653,6 +1671,14 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
     --fill-green: linear-gradient(180deg, color-mix(in srgb, var(--cook-green) 86%, #fff), var(--cook-green));
     --fill-ocean: linear-gradient(180deg, color-mix(in srgb, var(--cook-ocean) 86%, #fff), var(--cook-ocean));
     --fill-violet: linear-gradient(180deg, color-mix(in srgb, var(--cook-violet) 86%, #fff), var(--cook-violet));
+    --ground-berry: color-mix(in srgb, var(--terracotta-300) 16%, var(--neutral-900));
+    --ground-green: color-mix(in srgb, var(--celadon-300) 16%, var(--neutral-900));
+    --ground-orange: color-mix(in srgb, var(--saffron-300) 16%, var(--neutral-900));
+    --ground-ocean: color-mix(in srgb, var(--cobalt-300) 16%, var(--neutral-900));
+    --ground-violet: color-mix(in srgb, var(--plum-300) 16%, var(--neutral-900));
+    --me-ground: color-mix(in srgb, var(--terracotta-300) 16%, var(--neutral-900));
+    --on-me-ground: var(--neutral-75);
+    --cook-mark: var(--me);
   }
 
 /* Stroke shades of each cook color for icons and edges. A line needs 3:1
@@ -2277,7 +2303,29 @@ button.closet-hero.share-tile { display: flex; flex-direction: column; align-ite
    active tab's underline, meters, the step you're reading, the week chart's
    dots, the podium's first step and the kitchen timer's pointer. Text stays
    in the text color; color is a bar, a fill with an outline, or a tint. */
-.cook-step { border-left: 6px solid var(--me); padding-left: var(--space-3); border-radius: var(--radius-2xs); }
+/* Cook mode's current step sits on a block of your color (design system
+   v2: me-ground), with on-me-ground text. Amounts and times are bold and
+   underlined in cook-mark, so a step can be scanned from the counter. The
+   timer and the You'll need card inside it stay on the page's colors. */
+.cook-block {
+  margin: var(--space-3) calc(-1 * var(--space-2)) var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--me-ground);
+  color: var(--on-me-ground);
+}
+.cook-block .cook-count { color: inherit; opacity: 0.88; }
+.cook-block .cook-step { margin: var(--space-2) 0 var(--space-4); }
+.cook-block .cook-step strong {
+  text-decoration: underline;
+  text-decoration-color: var(--cook-mark);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.cook-block > :last-child { margin-bottom: 0; }
+.cook-block :is(.timer-card, .cook-needs-card) { color: var(--color-text); }
+.cook-block .cook-needs-card { background: var(--color-surface); }
+.cook-block .timer-card { background: var(--color-surface); }
 .chart-area { fill: var(--me); fill-opacity: 0.22; }
 .chart-dot { fill: var(--me); stroke: var(--color-text); }
 .chart-dot.is-empty { fill: var(--color-bg); }

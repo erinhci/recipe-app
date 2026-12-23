@@ -156,7 +156,7 @@ export default function CookingMode() {
         </>
       ) : (
         <>
-          <section aria-labelledby="step-heading">
+          <section aria-labelledby="step-heading" className="cook-block">
             <div aria-live="polite" aria-atomic="true">
               <h2 id="step-heading" className="cook-count">
                 Step {current + 1} of {steps.length}
