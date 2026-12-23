@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.53.0",
+    "date": "2026-12-22",
+    "notes": [
+      "Recipes is back to one recipe per row, each with a small plate beside its name"
+    ]
+  },
+  {
     "version": "0.52.1",
     "date": "2026-12-22",
     "notes": [

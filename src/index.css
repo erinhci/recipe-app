@@ -997,20 +997,21 @@ ul + h3,
 .photo-large { display: block; width: 100%; height: auto; max-height: 70dvh; object-fit: contain; border-radius: calc(var(--radius-lg) / 2); }
 .photo-dialog .photo-placeholder { aspect-ratio: 4 / 3; }
 
-/* Library: recipes as plates on the table (design system v2). Two
-   columns; each plate has a neutral glaze band, like everyday dishware,
-   and the photo sits in a recessed well. No owner color on plates. */
-.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
+/* Library: one recipe per row, each with a small plate (design system
+   v2): a neutral glaze band, like everyday dishware, and the photo in a
+   recessed well. No owner color on plates. Rows are split by hairlines. */
+.recipe-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.recipe-list > li + li { border-top: 1px solid var(--color-divider); }
 .recipe-card {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-1) var(--space-3);
-  border-radius: var(--radius-xl);
+  gap: var(--space-4);
+  min-height: var(--target);
+  padding: var(--space-3) var(--space-2);
+  margin: 0 calc(-1 * var(--space-2));
+  border-radius: var(--radius-md);
   color: var(--color-text);
   text-decoration: none;
-  text-align: center;
 }
 /* Only on devices that really hover: on a phone a tap would leave it on. */
 @media (hover: hover) {
@@ -1021,19 +1022,19 @@ ul + h3,
   flex: none;
   box-sizing: border-box;
   display: block;
-  width: min(168px, 100%);
+  width: 84px;
   aspect-ratio: 1;
   min-height: 0;
-  padding: var(--space-3);
-  border: var(--space-2-5) solid var(--plate-band);
+  padding: var(--space-1-5);
+  border: var(--space-1-5) solid var(--plate-band);
   border-radius: var(--radius-round);
   background: radial-gradient(circle at 50% 40%, var(--plate-glaze), var(--plate-glaze-edge) 70%);
-  box-shadow: var(--shadow-plate);
+  box-shadow: 0 10px 14px -10px rgba(70, 45, 25, 0.3), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 2px 2px rgba(255, 255, 255, 0.5);
 }
 .plate::after {
   content: '';
   position: absolute;
-  inset: var(--space-3);
+  inset: var(--space-1-5);
   border-radius: var(--radius-round);
   box-shadow: var(--shadow-well-inner);
   pointer-events: none;
@@ -1053,12 +1054,12 @@ ul + h3,
   justify-content: center;
   background: var(--plate-glaze-edge);
   color: var(--color-text-muted);
-  font-size: var(--text-2xl);
+  font-size: var(--text-lead);
   font-weight: var(--weight-semibold);
 }
-.recipe-card-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; max-width: 100%; }
-.recipe-card-title { font-weight: var(--weight-bold); font-size: var(--text-sm); line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); overflow-wrap: anywhere; }
-.recipe-card-meta { color: var(--color-text-muted); font-size: var(--text-xs); }
+.recipe-card-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; flex: 1; }
+.recipe-card-title { font-weight: var(--weight-bold); font-size: var(--text-lead); line-height: var(--leading-snug); letter-spacing: var(--tracking-snug); overflow-wrap: anywhere; }
+.recipe-card-meta { color: var(--color-text-muted); font-size: var(--text-sm); }
 .fab {
   position: fixed;
   right: max(var(--space-5), calc((100vw - var(--page-width)) / 2 + var(--space-5)));
