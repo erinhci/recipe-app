@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
+import Icon from '../components/Icon'
 import { useAuth } from '../lib/auth'
 import { loadRecipe, saveRecipe } from '../lib/data'
 import OriginalPanel from '../components/OriginalPanel'
@@ -79,6 +80,12 @@ export default function RecipeEdit() {
   const [prepDone, setPrepDone] = useState(false)
   const [prepStatus, setPrepStatus] = useState('')
   const stepsRef = useRef(null)
+  // Save floats at the bottom of the screen, so an error at the end of the
+  // form may be out of view: bring it into view and focus it.
+  const errorRef = useRef(null)
+  useEffect(() => {
+    if (error) errorRef.current?.focus()
+  }, [error])
   const prepChosen = prepIdeas.filter((idea) => !prepUnchecked.has(idea.text))
 
   function togglePrep(text) {
@@ -391,19 +398,22 @@ export default function RecipeEdit() {
         </div>
 
         {error && (
-          <p className="error" role="alert">
+          <p className="error" role="alert" ref={errorRef} tabIndex={-1}>
             {error}
           </p>
         )}
 
-        <div className="actions">
+        <div className="actions start">
           <button className="btn btn-secondary" type="button" onClick={() => navigate(-1)}>
             Cancel
           </button>
-          <button className="btn" type="submit" disabled={busy}>
-            {busy ? 'Saving…' : 'Save recipe'}
-          </button>
         </div>
+        {/* Save floats over the form, so a quick fix near the top doesn't
+            mean scrolling to the end. It stays last in the tab order. */}
+        <button className="btn fab" type="submit" disabled={busy}>
+          <Icon name="check" size={20} />
+          {busy ? 'Saving…' : 'Save recipe'}
+        </button>
       </form>
     </Page>
   )

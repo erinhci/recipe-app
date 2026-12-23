@@ -223,6 +223,12 @@ export default function RecipeView() {
   return (
     <Page
       title={recipe.title}
+      aside={
+        <Link className="btn btn-secondary edit-btn" to={`/recipe/${recipe.id}/edit`}>
+          <Icon name="pencil" size={18} />
+          Edit
+        </Link>
+      }
       subtitle={
         (recipe.cuisine || recipe.meal_type) && (
           <>
@@ -540,13 +546,10 @@ export default function RecipeView() {
         </p>
       )}
 
-      <div className="actions">
+      <div className="actions start">
         <button className="btn btn-secondary" type="button" onClick={handleDelete}>
           Delete
         </button>
-        <Link className="btn btn-secondary" to={`/recipe/${recipe.id}/edit`}>
-          Edit
-        </Link>
       </div>
     </Page>
   )
