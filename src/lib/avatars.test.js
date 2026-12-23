@@ -10,7 +10,7 @@ test('each cook gets a different color, picked or not', () => {
     { user_id: 'b', joined_at: '2026-01-02', color: 'coral' }, // an old color, now berry
     { user_id: 'c', joined_at: '2026-01-03', removed_at: '2026-02-01', color: 'blue' },
   ])
-  assert.deepEqual(colors, { a: 'orange', b: 'berry' })
+  assert.deepEqual(colors, { a: 'green', b: 'berry' })
 })
 
 test('rewards are named for the badge that unlocks them', () => {

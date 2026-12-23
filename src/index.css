@@ -3,8 +3,8 @@
 
   The base is warm neutrals from design system v2: paper, cream and
   espresso (below; source in docs/design-system). Each cook picks one
-  of five colors (berry, orange, green, ocean, violet; see "Cooks' colors"
-  further down). MyColor sets yours as --me, with --me-ink for text on it,
+  of five glazes (terracotta, celadon, saffron, cobalt, plum; see "Cooks'
+  colors" further down). MyColor sets yours as --me, with --me-ink for text on it,
   --me-line for strokes and --me-fill for filled buttons. Screens use the
   color for emphasis and for telling the two cooks apart, never as the
   only signal. Red is used only for errors, always with words.
@@ -16,9 +16,10 @@
     control borders 3.2 / 3.2, error text 6.2 / 6.7
     (warm neutrals, Dec 22: worst of page, cards and gray fills; muted
     text on the hover fill 4.5 / 4.8)
-    primary buttons 5.2 (ocean), podium and badge numbers 4.9 (ocean)
-    top ingredient magnets 4.5 (green, dark), 6.7 (berry, light)
-    icon strokes (--line-*) 3.3 or more on the page, cards and gray fills
+    primary buttons and badge numbers 4.7 (celadon, light), 7.0 (dark)
+    top ingredient magnets 5.0 (cobalt, light), 4.7 (saffron, dark)
+    icon strokes (--line-*) 3.8 or more on the page, cards and gray fills
+    (five glazes, Dec 22)
   Dividers between items (--neutral-150 / --neutral-750) are decorative and exempt.
   Inputs keep a 2px border so they can be found (1.4.11). Secondary buttons
   and chips are a gray fill; their label or icon identifies them.
@@ -1484,60 +1485,104 @@ button.timer-pill:hover { background: var(--color-subtle-hover); }
 
 /* ---------------------------------------------------------------------------
    Cooks' colors, avatars and the kitchen scene
-   Five colors, the same in light and dark (see lib/avatars for the
-   checks). --ink-* is what sits on each color. The avatar drawing keeps its
-   own fixed black-on-white colors in both modes.
+   Design system v2, batch 2: the five glazes. Each cook picks one. The ids
+   saved for each person stay the old ones (berry, green, orange, ocean,
+   violet), so nothing in the database changes; only what they draw as:
+     berry -> terracotta, green -> celadon, orange -> saffron,
+     ocean -> cobalt, violet -> plum.
+   Light mode uses each glaze's 500 step, dark mode its 300 step.
+   --ink-* is what sits on each color: white in light mode (espresso on
+   saffron, since white is only 3.6:1 there), charcoal in dark mode.
+   The avatar drawing keeps its own fixed colors in both modes.
    --------------------------------------------------------------------------- */
 :root {
-  --cook-berry: #c2185b;
-  --cook-orange: #f58a27;
-  --cook-green: #8bc34a;
-  --cook-ocean: #0077b6;
-  --cook-violet: #9c72ac;
-  --ink-berry: #ffffff;
-  --ink-orange: #111111;
-  --ink-green: #111111;
-  --ink-ocean: #ffffff;
-  --ink-violet: #111111;
-  /* Filled buttons and checked boxes. Under white ink the fill darkens
-     toward the bottom, since a lighter top would drop white text under
-     4.5:1 on ocean. Under dark ink it lightens toward the top. MyColor
-     sets --me-fill to yours. */
-  --fill-berry: linear-gradient(180deg, var(--cook-berry), color-mix(in srgb, var(--cook-berry) 84%, #000));
-  --fill-ocean: linear-gradient(180deg, var(--cook-ocean), color-mix(in srgb, var(--cook-ocean) 84%, #000));
-  --fill-orange: linear-gradient(180deg, color-mix(in srgb, var(--cook-orange) 86%, #fff), var(--cook-orange));
-  --fill-green: linear-gradient(180deg, color-mix(in srgb, var(--cook-green) 86%, #fff), var(--cook-green));
-  --fill-violet: linear-gradient(180deg, color-mix(in srgb, var(--cook-violet) 86%, #fff), var(--cook-violet));
-  --me-fill: linear-gradient(180deg, color-mix(in srgb, var(--me) 86%, #fff), var(--me));
-}
+  --terracotta-100: #f1d6c9; --terracotta-300: #e59172; --terracotta-500: #a85538; --terracotta-700: #86442d;
+  --celadon-100: #d3e5dc; --celadon-300: #8fc3aa; --celadon-500: #4e7d69; --celadon-700: #3a5e4f;
+  --saffron-100: #efe0b8; --saffron-300: #e8b84a; --saffron-500: #b07d0a; --saffron-700: #77580b;
+  --cobalt-100: #cbd5ee; --cobalt-300: #8da6ea; --cobalt-500: #2d4f9e; --cobalt-700: #233e7e;
+  --plum-100: #e3d3e6; --plum-300: #c99bcc; --plum-500: #76497a; --plum-700: #5c3960;
 
-/* Stroke shades of each cook color for icons. A line icon needs 3:1
-   against what it sits on (WCAG 1.4.11). Orange and green are under that
-   on the light page and berry and ocean on the dark one, so each color
-   has a shade that keeps its hue and reaches 3:1 on the page, cards and
-   the gray button fill. MyColor sets --me-line to yours. */
-:root {
-  --line-berry: #c2185b;
-  --line-orange: #c06000;
-  --line-green: #558b2f;
-  --line-ocean: #0077b6;
-  --line-violet: #8a6399;
+  --cook-berry: var(--terracotta-500);
+  --cook-green: var(--celadon-500);
+  --cook-orange: var(--saffron-500);
+  --cook-ocean: var(--cobalt-500);
+  --cook-violet: var(--plum-500);
+  --ink-berry: var(--neutral-0);
+  --ink-green: var(--neutral-0);
+  --ink-orange: var(--neutral-900);
+  --ink-ocean: var(--neutral-0);
+  --ink-violet: var(--neutral-0);
+  /* Filled buttons and checked boxes. Under white ink the fill darkens
+     toward the bottom, so the label never drops under 4.5:1; under dark
+     ink it lightens toward the top. MyColor sets --me-fill to yours. */
+  --fill-berry: linear-gradient(180deg, var(--cook-berry), color-mix(in srgb, var(--cook-berry) 84%, #000));
+  --fill-green: linear-gradient(180deg, var(--cook-green), color-mix(in srgb, var(--cook-green) 84%, #000));
+  --fill-ocean: linear-gradient(180deg, var(--cook-ocean), color-mix(in srgb, var(--cook-ocean) 84%, #000));
+  --fill-violet: linear-gradient(180deg, var(--cook-violet), color-mix(in srgb, var(--cook-violet) 84%, #000));
+  --fill-orange: linear-gradient(180deg, color-mix(in srgb, var(--cook-orange) 86%, #fff), var(--cook-orange));
+  --me-fill: linear-gradient(180deg, color-mix(in srgb, var(--me) 86%, #fff), var(--me));
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --line-berry: #e0457f;
-    --line-orange: #f58a27;
-    --line-green: #8bc34a;
-    --line-ocean: #3a9ad9;
-    --line-violet: #9c72ac;
+    --cook-berry: var(--terracotta-300);
+    --cook-green: var(--celadon-300);
+    --cook-orange: var(--saffron-300);
+    --cook-ocean: var(--cobalt-300);
+    --cook-violet: var(--plum-300);
+    --ink-berry: var(--neutral-900);
+    --ink-green: var(--neutral-900);
+    --ink-orange: var(--neutral-900);
+    --ink-ocean: var(--neutral-900);
+    --ink-violet: var(--neutral-900);
+    --fill-berry: linear-gradient(180deg, color-mix(in srgb, var(--cook-berry) 86%, #fff), var(--cook-berry));
+    --fill-green: linear-gradient(180deg, color-mix(in srgb, var(--cook-green) 86%, #fff), var(--cook-green));
+    --fill-ocean: linear-gradient(180deg, color-mix(in srgb, var(--cook-ocean) 86%, #fff), var(--cook-ocean));
+    --fill-violet: linear-gradient(180deg, color-mix(in srgb, var(--cook-violet) 86%, #fff), var(--cook-violet));
   }
 }
 :root[data-theme='dark'] {
-    --line-berry: #e0457f;
-    --line-orange: #f58a27;
-    --line-green: #8bc34a;
-    --line-ocean: #3a9ad9;
-    --line-violet: #9c72ac;
+    --cook-berry: var(--terracotta-300);
+    --cook-green: var(--celadon-300);
+    --cook-orange: var(--saffron-300);
+    --cook-ocean: var(--cobalt-300);
+    --cook-violet: var(--plum-300);
+    --ink-berry: var(--neutral-900);
+    --ink-green: var(--neutral-900);
+    --ink-orange: var(--neutral-900);
+    --ink-ocean: var(--neutral-900);
+    --ink-violet: var(--neutral-900);
+    --fill-berry: linear-gradient(180deg, color-mix(in srgb, var(--cook-berry) 86%, #fff), var(--cook-berry));
+    --fill-green: linear-gradient(180deg, color-mix(in srgb, var(--cook-green) 86%, #fff), var(--cook-green));
+    --fill-ocean: linear-gradient(180deg, color-mix(in srgb, var(--cook-ocean) 86%, #fff), var(--cook-ocean));
+    --fill-violet: linear-gradient(180deg, color-mix(in srgb, var(--cook-violet) 86%, #fff), var(--cook-violet));
+  }
+
+/* Stroke shades of each cook color for icons and edges. A line needs 3:1
+   against what it sits on (WCAG 1.4.11). The 500 steps reach that on the
+   light page, cards and gray fills except saffron, which uses its 700
+   step. In dark mode every 300 step does. MyColor sets --me-line. */
+:root {
+  --line-berry: var(--terracotta-500);
+  --line-green: var(--celadon-500);
+  --line-orange: var(--saffron-700);
+  --line-ocean: var(--cobalt-500);
+  --line-violet: var(--plum-500);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --line-berry: var(--terracotta-300);
+    --line-green: var(--celadon-300);
+    --line-orange: var(--saffron-300);
+    --line-ocean: var(--cobalt-300);
+    --line-violet: var(--plum-300);
+  }
+}
+:root[data-theme='dark'] {
+    --line-berry: var(--terracotta-300);
+    --line-green: var(--celadon-300);
+    --line-orange: var(--saffron-300);
+    --line-ocean: var(--cobalt-300);
+    --line-violet: var(--plum-300);
   }
 /* Icons in the tab bar and on gray buttons are drawn in your color. */
 .bottom-nav .icon,
@@ -2377,15 +2422,16 @@ button.closet-hero.share-tile { display: flex; flex-direction: column; align-ite
 .ingredient-mosaic > li::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 43%, rgba(0, 0, 0, 0.05) 100%); }
 .ingredient-mosaic > li::after { content: ''; position: absolute; top: -40%; left: -30%; width: 45%; height: 180%; z-index: 0; pointer-events: none; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0)); }
 @media (prefers-color-scheme: dark) {
-  /* Light colors (orange, green) tinted this strongly would drop the
-     white text under 4.5:1, so the dark tint is your color at 60% with
-     black. Worst case green, 4.85:1 under the gloss. */
-  :root:not([data-theme='light']) .ingredient-mosaic > li { background: color-mix(in srgb, color-mix(in srgb, var(--me) 60%, #000) calc(16% + 36% * var(--r)), var(--color-bg)); }
+  /* In dark mode every cook color is a light 300 step, which tinted this
+     strongly would drop the cream text under 4.5:1, so the dark tint is
+     your color at 50% with black. Worst case saffron, 4.7:1 under the
+     gloss. */
+  :root:not([data-theme='light']) .ingredient-mosaic > li { background: color-mix(in srgb, color-mix(in srgb, var(--me) 50%, #000) calc(16% + 36% * var(--r)), var(--color-bg)); }
   :root:not([data-theme='light']) .ingredient-mosaic > li { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 -2px 3px rgba(0, 0, 0, 0.3), 0 3px 0 color-mix(in srgb, var(--me) 40%, #000), 0 12px 16px -8px rgba(0, 0, 0, 0.6); }
   :root:not([data-theme='light']) .ingredient-mosaic > li::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 43%, rgba(0, 0, 0, 0.18) 100%); }
   :root:not([data-theme='light']) .ingredient-mosaic > li::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)); }
 }
-:root[data-theme='dark'] .ingredient-mosaic > li { background: color-mix(in srgb, color-mix(in srgb, var(--me) 60%, #000) calc(16% + 36% * var(--r)), var(--color-bg)); }
+:root[data-theme='dark'] .ingredient-mosaic > li { background: color-mix(in srgb, color-mix(in srgb, var(--me) 50%, #000) calc(16% + 36% * var(--r)), var(--color-bg)); }
   :root[data-theme='dark'] .ingredient-mosaic > li { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 -2px 3px rgba(0, 0, 0, 0.3), 0 3px 0 color-mix(in srgb, var(--me) 40%, #000), 0 12px 16px -8px rgba(0, 0, 0, 0.6); }
   :root[data-theme='dark'] .ingredient-mosaic > li::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 43%, rgba(0, 0, 0, 0.18) 100%); }
   :root[data-theme='dark'] .ingredient-mosaic > li::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0)); }
@@ -2397,9 +2443,9 @@ button.closet-hero.share-tile { display: flex; flex-direction: column; align-ite
 /* Badges as enamel pins: earned ones are glossy enamel in your color, ink
    on top (4.5:1 or more), in a metal rim with one highlight; ones still
    to earn are matte gray enamel in the same rim. */
-:root { --metal-hi: #f5f5f5; --metal-lo: #a9a9a9; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --metal-hi: #d9d9d9; --metal-lo: #7d7d7d; } }
-:root[data-theme='dark'] { --metal-hi: #d9d9d9; --metal-lo: #7d7d7d; }
+:root { --metal-hi: var(--neutral-25); --metal-lo: var(--neutral-300); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --metal-hi: var(--neutral-150); --metal-lo: var(--neutral-450); } }
+:root[data-theme='dark'] { --metal-hi: var(--neutral-150); --metal-lo: var(--neutral-450); }
 .badge-medal, .badges.is-large .badge-medal, .badges.is-large .badge:not(.is-earned) .badge-medal {
   border: 4px solid transparent;
   background: linear-gradient(var(--color-subtle), var(--color-subtle)) padding-box, linear-gradient(135deg, var(--metal-hi), var(--metal-lo) 50%, var(--metal-hi)) border-box;

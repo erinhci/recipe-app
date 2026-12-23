@@ -1,9 +1,17 @@
 [
   {
+    "version": "0.48.0",
+    "date": "2026-12-22",
+    "notes": [
+      "The five colors are now glazes: terracotta, celadon, saffron, cobalt and plum. Everyone keeps the one they picked, in its new look (berry is terracotta, green is celadon, orange is saffron, ocean is cobalt, violet is plum)",
+      "In dark mode each color turns lighter so it stands out on the dark page"
+    ]
+  },
+  {
     "version": "0.47.0",
     "date": "2026-12-22",
     "notes": [
-      "Edit sits next to the recipe's title, so you don't have to scroll to the end to find it",
+      "Edit sits next to the recipe’s title, so you don’t have to scroll to the end to find it",
       "Save recipe floats at the bottom of the edit screen, so a quick fix near the top saves in one tap"
     ]
   },

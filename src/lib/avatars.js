@@ -4,19 +4,20 @@ import { HAIR_COLORS } from './hairDraw.js'
 
 // Each cook's color, avatar, and the kitchen's shared scene.
 //
-// Colors: five choices, the same in light and dark. Two cooks can't have
-// the same one. Ink is what sits on the color (a check, the "You" pill's
-// label): white on berry and ocean, near-black on orange, green and
-// violet, so it's at least 4.5:1 on each. Orange and green are under 3:1
-// against the light page, so swatches and pills always get a gray edge.
-// Orange and green, and ocean and violet, can look alike with red-green
-// color blindness; a face and a name always go with the color.
+// Colors: five glazes from design system v2. The ids are the ones saved
+// for each person since 0.29 (berry, green, orange, ocean, violet), kept
+// so nothing stored changes; the label and look are the glaze's. Two cooks
+// can't have the same one. In light mode each is its 500 step with white
+// ink (espresso on saffron, since white is only 3.6:1 there); in dark
+// mode its 300 step with charcoal ink (index.css). hex and ink here are
+// the light ones, for share cards. The first two, the defaults, are
+// terracotta and celadon. A face and a name always go with the color.
 export const COLORS = [
-  { id: 'berry', label: 'Berry', hex: '#c2185b', ink: '#ffffff' },
-  { id: 'orange', label: 'Orange', hex: '#f58a27', ink: '#111111' },
-  { id: 'green', label: 'Green', hex: '#8bc34a', ink: '#111111' },
-  { id: 'ocean', label: 'Ocean', hex: '#0077b6', ink: '#ffffff' },
-  { id: 'violet', label: 'Violet', hex: '#9c72ac', ink: '#111111' },
+  { id: 'berry', label: 'Terracotta', hex: '#a85538', ink: '#ffffff' },
+  { id: 'green', label: 'Celadon', hex: '#4e7d69', ink: '#ffffff' },
+  { id: 'orange', label: 'Saffron', hex: '#b07d0a', ink: '#1e1b18' },
+  { id: 'ocean', label: 'Cobalt', hex: '#2d4f9e', ink: '#ffffff' },
+  { id: 'violet', label: 'Plum', hex: '#76497a', ink: '#ffffff' },
 ]
 
 // Colors from before the five (coral, blue, magenta) map to their nearest.
