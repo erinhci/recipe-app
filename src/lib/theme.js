@@ -8,7 +8,7 @@ export const THEMES = [
   { id: 'light', label: 'Light' },
   { id: 'dark', label: 'Dark' },
 ]
-const BAR = { light: '#ffffff', dark: '#121212' }
+const BAR = { light: '#f5f1ea', dark: '#1e1b18' }
 
 export function getTheme() {
   try {

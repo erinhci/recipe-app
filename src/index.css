@@ -1,7 +1,8 @@
 /*
   Design tokens.
 
-  The base is neutral: black, white and grays (below). Each cook picks one
+  The base is warm neutrals from design system v2: paper, cream and
+  espresso (below; source in docs/design-system). Each cook picks one
   of five colors (berry, orange, green, ocean, violet; see "Cooks' colors"
   further down). MyColor sets yours as --me, with --me-ink for text on it,
   --me-line for strokes and --me-fill for filled buttons. Screens use the
@@ -11,12 +12,14 @@
   Contrast, measured on the rendered page for all five colors in light and
   dark (WCAG 2.2 AA: 4.5:1 text, 3:1 large text, icons and control edges).
   Worst case for each:
-    body text 16.9 / 13.5 (light / dark), muted text 7.0 / 7.0
-    control borders 4.1 / 4.9, error text 5.8 / 7.5
+    body text 12.0 / 12.3 (light / dark), muted text 4.7 / 5.6
+    control borders 3.2 / 3.2, error text 6.2 / 6.7
+    (warm neutrals, Dec 22: worst of page, cards and gray fills; muted
+    text on the hover fill 4.5 / 4.8)
     primary buttons 5.2 (ocean), podium and badge numbers 4.9 (ocean)
     top ingredient magnets 4.5 (green, dark), 6.7 (berry, light)
-    icon strokes (--line-*) 3.6 or more on the page, cards and gray fills
-  Dividers between items (#d4d4d4 / #3d3d3d) are decorative and exempt.
+    icon strokes (--line-*) 3.3 or more on the page, cards and gray fills
+  Dividers between items (--neutral-150 / --neutral-750) are decorative and exempt.
   Inputs keep a 2px border so they can be found (1.4.11). Secondary buttons
   and chips are a gray fill; their label or icon identifies them.
   Remeasure every pair after changing a color or a tint.
@@ -30,19 +33,43 @@
   --me-line: var(--color-text);
   color-scheme: light dark;
 
-  --color-bg: #ffffff;
-  --color-surface: #ffffff;
-  --color-subtle: #f2f2f2;       /* grouped areas, secondary buttons, notices */
-  --color-subtle-hover: #e6e6e6;
-  --color-text: #111111;
-  --color-text-muted: #525252;
-  --color-accent: #111111;       /* primary buttons, links, selected states */
-  --color-accent-hover: #3a3a3a;
-  --color-accent-text: #ffffff;
-  --color-border: #767676;       /* inputs and controls */
-  --color-divider: #d4d4d4;      /* decorative lines between items */
-  --color-focus: #111111;
-  --color-error: #b3261e;
+  /* Design system v2, batch 1: the warm neutrals (docs/design-system).
+     Primitives are the raw palette; the --color-* roles below point at
+     them, so dark mode only re-points the roles. */
+  --neutral-0: #ffffff;
+  --neutral-25: #fbf8f3;
+  --neutral-50: #f5f1ea;
+  --neutral-75: #f2ece3;
+  --neutral-100: #ebe5dc;
+  --neutral-150: #ded6ca;
+  --neutral-200: #cfc4b4;
+  --neutral-250: #c9c1b6;
+  --neutral-300: #a9a196;
+  --neutral-400: #8e857a;
+  --neutral-450: #7d756b;
+  --neutral-500: #6b635a;
+  --neutral-600: #57504a;
+  --neutral-700: #4a443d;
+  --neutral-750: #3a352f;
+  --neutral-800: #2e2925;
+  --neutral-850: #2a2622;
+  --neutral-900: #1e1b18;
+  --red-light: #a3301e;
+  --red-dark: #f29a86;
+
+  --color-bg: var(--neutral-50);         /* warm paper */
+  --color-surface: var(--neutral-25);
+  --color-subtle: var(--neutral-100);    /* grouped areas, secondary buttons, notices */
+  --color-subtle-hover: #e7e0d7;         /* keeps muted text at 4.5:1 */
+  --color-text: var(--neutral-850);      /* espresso */
+  --color-text-muted: var(--neutral-500);
+  --color-accent: var(--neutral-850);    /* primary buttons, links, selected states */
+  --color-accent-hover: var(--neutral-700);
+  --color-accent-text: var(--neutral-50);
+  --color-border: var(--neutral-400);    /* inputs and controls */
+  --color-divider: var(--neutral-150);   /* decorative lines between items */
+  --color-focus: var(--neutral-850);
+  --color-error: var(--red-light);
   --color-flag-bg: var(--color-subtle);
 
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -108,35 +135,35 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-bg: #121212;
-    --color-surface: #1c1c1c;
-    --color-subtle: #262626;
-    --color-subtle-hover: #333333;
-    --color-text: #f2f2f2;
-    --color-text-muted: #b0b0b0;
-    --color-accent: #f2f2f2;
-    --color-accent-hover: #d0d0d0;
-    --color-accent-text: #111111;
-    --color-border: #8a8a8a;
-    --color-divider: #3d3d3d;
-    --color-focus: #f2f2f2;
-    --color-error: #ff8a80;
+    --color-bg: var(--neutral-900);        /* warm charcoal */
+    --color-surface: var(--neutral-800);
+    --color-subtle: var(--neutral-850);
+    --color-subtle-hover: var(--neutral-750);
+    --color-text: var(--neutral-75);
+    --color-text-muted: var(--neutral-300);
+    --color-accent: var(--neutral-75);
+    --color-accent-hover: var(--neutral-150);
+    --color-accent-text: var(--neutral-900);
+    --color-border: var(--neutral-450);
+    --color-divider: var(--neutral-750);
+    --color-focus: var(--neutral-75);
+    --color-error: var(--red-dark);
   }
 }
 :root[data-theme='dark'] {
-    --color-bg: #121212;
-    --color-surface: #1c1c1c;
-    --color-subtle: #262626;
-    --color-subtle-hover: #333333;
-    --color-text: #f2f2f2;
-    --color-text-muted: #b0b0b0;
-    --color-accent: #f2f2f2;
-    --color-accent-hover: #d0d0d0;
-    --color-accent-text: #111111;
-    --color-border: #8a8a8a;
-    --color-divider: #3d3d3d;
-    --color-focus: #f2f2f2;
-    --color-error: #ff8a80;
+    --color-bg: var(--neutral-900);        /* warm charcoal */
+    --color-surface: var(--neutral-800);
+    --color-subtle: var(--neutral-850);
+    --color-subtle-hover: var(--neutral-750);
+    --color-text: var(--neutral-75);
+    --color-text-muted: var(--neutral-300);
+    --color-accent: var(--neutral-75);
+    --color-accent-hover: var(--neutral-150);
+    --color-accent-text: var(--neutral-900);
+    --color-border: var(--neutral-450);
+    --color-divider: var(--neutral-750);
+    --color-focus: var(--neutral-75);
+    --color-error: var(--red-dark);
   }
 
 *,
@@ -1992,13 +2019,13 @@ button.closet-hero.share-tile { display: flex; flex-direction: column; align-ite
 .timer-card .timer-clock { font-size: var(--text-3xl); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .timer-left { font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
 .kt {
-  --kt-bezel-hi: #fbfbfb; --kt-bezel-lo: #d2d2d2; --kt-face-hi: #ffffff; --kt-face-lo: #e2e2e2; --kt-well: #ececec;
+  --kt-bezel-hi: var(--neutral-25); --kt-bezel-lo: var(--neutral-200); --kt-face-hi: var(--neutral-0); --kt-face-lo: var(--neutral-150); --kt-well: var(--neutral-100);
   flex: none; display: block; overflow: visible;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .kt { --kt-bezel-hi: #3d3d3d; --kt-bezel-lo: #1a1a1a; --kt-face-hi: #4d4d4d; --kt-face-lo: #262626; --kt-well: #181818; }
+  :root:not([data-theme='light']) .kt { --kt-bezel-hi: var(--neutral-750); --kt-bezel-lo: var(--neutral-900); --kt-face-hi: var(--neutral-700); --kt-face-lo: var(--neutral-850); --kt-well: var(--neutral-900); }
 }
-:root[data-theme='dark'] .kt { --kt-bezel-hi: #3d3d3d; --kt-bezel-lo: #1a1a1a; --kt-face-hi: #4d4d4d; --kt-face-lo: #262626; --kt-well: #181818; }
+:root[data-theme='dark'] .kt { --kt-bezel-hi: var(--neutral-750); --kt-bezel-lo: var(--neutral-900); --kt-face-hi: var(--neutral-700); --kt-face-lo: var(--neutral-850); --kt-well: var(--neutral-900); }
 .kt-bezel { fill: url(#kt-g-bezel); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.28)); }
 .kt-well { fill: var(--kt-well); }
 .kt-tick { stroke: var(--color-text-muted); stroke-linecap: round; }
@@ -2043,14 +2070,14 @@ button.closet-hero.share-tile { display: flex; flex-direction: column; align-ite
 .most-made a { display: flex; flex-direction: column; gap: 6px; color: var(--color-text); text-decoration: none; }
 /* height: auto overrides the photo's own height, so it stays square. */
 .most-made-photo { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--color-subtle); color: var(--color-text-muted); font-size: var(--text-3xl); font-weight: 600; }
-.most-made-title { color: #111111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.most-made-title { color: var(--neutral-850); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
 .most-made-count { font-size: var(--text-sm); line-height: 1.3; color: var(--color-text-muted); }
 .most-made a:hover .most-made-title { text-decoration: underline; }
 .most-made { gap: 14px var(--space-3); padding-top: var(--space-2); }
 .most-made a { gap: 8px; height: 100%; }
-.most-made-print { flex: 1; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 8px; border-radius: 3px; background: #fbfbf8; transform: rotate(var(--rot, 0deg)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 12px 18px -10px rgba(0, 0, 0, 0.45); }
+.most-made-print { flex: 1; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 8px; border-radius: 3px; background: var(--neutral-25); transform: rotate(var(--rot, 0deg)); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15), 0 12px 18px -10px rgba(0, 0, 0, 0.45); }
 .most-made-print::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 999px; background: var(--me); box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.3), inset 2px 2px 2px rgba(255, 255, 255, 0.5), 0 2px 3px rgba(0, 0, 0, 0.35); }
-.most-made-print .most-made-photo { border-radius: 2px; background: #e6e6e6; color: #525252; }
+.most-made-print .most-made-photo { border-radius: 2px; background: var(--neutral-100); color: var(--neutral-500); }
 .most-made-count { padding-left: 2px; }
 /* Tacked up one at a time, left to right: each print is pressed onto the
    fridge, then its pin pushes in with a small bounce, before the next. */

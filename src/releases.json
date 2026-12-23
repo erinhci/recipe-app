@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.46.0",
+    "date": "2026-12-22",
+    "notes": [
+      "A warmer look: light mode is warm paper with espresso text, and dark mode is warm charcoal with cream text. Your cook colors stay the same for now"
+    ]
+  },
+  {
     "version": "0.45.1",
     "date": "2026-12-10",
     "notes": [
