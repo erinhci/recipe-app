@@ -562,7 +562,7 @@ textarea {
   font-weight: var(--weight-semibold);
 }
 .bottom-nav a:hover { color: var(--neutral-0); background: rgba(255, 255, 255, 0.08); }
-.bottom-nav a .icon { width: 20px; height: 20px; }
+.bottom-nav a .icon { width: 20px; height: 20px; margin: 1px 0; } /* 22px, the same as your face on Settings, so labels line up */
 .nav-me { box-sizing: border-box; display: flex; justify-content: center; width: 22px; height: 22px; overflow: hidden; border-radius: var(--radius-pill); }
 .nav-me-drawing { display: block; flex: none; margin-top: 1px; }
 .bottom-nav a[aria-current='page'] {
@@ -1000,7 +1000,7 @@ ul + h3,
 /* Library: recipes as plates on the table (design system v2). Two
    columns; each plate has a neutral glaze band, like everyday dishware,
    and the photo sits in a recessed well. No owner color on plates. */
-.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-3); }
+.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
 .recipe-card {
   display: flex;
   flex-direction: column;
@@ -1012,15 +1012,19 @@ ul + h3,
   text-decoration: none;
   text-align: center;
 }
-.recipe-card:hover { background: var(--color-subtle); }
+/* Only on devices that really hover: on a phone a tap would leave it on. */
+@media (hover: hover) {
+  .recipe-card:hover { background: var(--color-subtle); }
+}
 .plate {
   position: relative;
   flex: none;
   box-sizing: border-box;
   display: block;
-  width: min(138px, 100%);
+  width: min(168px, 100%);
   aspect-ratio: 1;
-  padding: var(--space-3-5);
+  min-height: 0;
+  padding: var(--space-3);
   border: var(--space-2-5) solid var(--plate-band);
   border-radius: var(--radius-round);
   background: radial-gradient(circle at 50% 40%, var(--plate-glaze), var(--plate-glaze-edge) 70%);
@@ -1029,7 +1033,7 @@ ul + h3,
 .plate::after {
   content: '';
   position: absolute;
-  inset: var(--space-3-5);
+  inset: var(--space-3);
   border-radius: var(--radius-round);
   box-shadow: var(--shadow-well-inner);
   pointer-events: none;
@@ -1037,7 +1041,8 @@ ul + h3,
 .recipe-card-photo {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: var(--radius-round);
   object-fit: cover;
   box-shadow: var(--shadow-well);
