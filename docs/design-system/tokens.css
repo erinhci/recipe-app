@@ -1,0 +1,270 @@
+/* Our Kitchen — generated from tokens.json */
+:root, [data-theme="light"] {
+  --neutral-0: #ffffff;
+  --neutral-25: #fbf8f3;
+  --neutral-50: #f5f1ea;
+  --neutral-75: #f2ece3;
+  --neutral-100: #ebe5dc;
+  --neutral-150: #ded6ca;
+  --neutral-200: #cfc4b4;
+  --neutral-250: #c9c1b6;
+  --neutral-300: #a9a196;
+  --neutral-400: #8e857a;
+  --neutral-450: #7d756b;
+  --neutral-500: #6b635a;
+  --neutral-600: #57504a;
+  --neutral-700: #4a443d;
+  --neutral-750: #3a352f;
+  --neutral-800: #2e2925;
+  --neutral-850: #2a2622;
+  --neutral-900: #1e1b18;
+  --black: #000000;
+  --terracotta-100: #f1d6c9;
+  --terracotta-300: #e59172;
+  --terracotta-500: #a85538;
+  --terracotta-700: #86442d;
+  --terracotta-900: #3e2e26;
+  --terracotta-on: #ffffff;
+  --celadon-100: #d3e5dc;
+  --celadon-300: #8fc3aa;
+  --celadon-500: #4e7d69;
+  --celadon-700: #3a5e4f;
+  --celadon-900: #30362f;
+  --celadon-on: #ffffff;
+  --saffron-100: #efe0b8;
+  --saffron-300: #e8b84a;
+  --saffron-500: #b07d0a;
+  --saffron-700: #77580b;
+  --saffron-900: #3e3420;
+  --saffron-on: #1e1b18;
+  --cobalt-100: #cbd5ee;
+  --cobalt-300: #8da6ea;
+  --cobalt-500: #2d4f9e;
+  --cobalt-700: #233e7e;
+  --cobalt-900: #30313a;
+  --cobalt-on: #ffffff;
+  --plum-100: #e3d3e6;
+  --plum-300: #c99bcc;
+  --plum-500: #76497a;
+  --plum-700: #5c3960;
+  --plum-900: #392f35;
+  --plum-on: #ffffff;
+  --black-a10: rgba(0, 0, 0, 0.08);
+  --black-a15: rgba(0, 0, 0, 0.15);
+  --black-a25: rgba(0, 0, 0, 0.25);
+  --black-a40: rgba(0, 0, 0, 0.4);
+  --black-a50: rgba(0, 0, 0, 0.5);
+  --black-a70: rgba(0, 0, 0, 0.7);
+  --white-a30: rgba(255, 255, 255, 0.28);
+  --white-a50: rgba(255, 255, 255, 0.55);
+  --white-a70: rgba(255, 255, 255, 0.7);
+  --white-a90: rgba(255, 255, 255, 0.9);
+  --umber-a25: rgba(60, 40, 20, 0.25);
+  --umber-a40: rgba(60, 40, 20, 0.4);
+  --charcoal-a50: rgba(30, 27, 24, 0.5);
+  --charcoal-a80: rgba(30, 27, 24, 0.82);
+  --paper-a08: rgba(245, 241, 234, 0.08);
+  --celadon-a20: rgba(78, 125, 105, 0.22);
+  --bg: var(--neutral-50);
+  --surface: var(--neutral-25);
+  --field: var(--neutral-100);
+  --input-bg: var(--neutral-25);
+  --text: var(--neutral-850);
+  --text-muted: var(--neutral-500);
+  --line: var(--neutral-150);
+  --border: var(--neutral-400);
+  --focus: var(--neutral-850);
+  --nav-bg: var(--neutral-850);
+  --nav-text: var(--neutral-250);
+  --error: #a3301e;
+  --scrim: var(--charcoal-a50);
+  --plate-band: var(--neutral-200);
+  --plate-glaze: #fdfbf7;
+  --plate-glaze-edge: #eee7dc;
+  --me: var(--terracotta-500);
+  --on-me: var(--terracotta-on);
+  --me-deep: var(--terracotta-700);
+  --me-tint: var(--terracotta-100);
+  --me-ground: var(--terracotta-700);
+  --on-me-ground: var(--neutral-0);
+  --partner: var(--celadon-500);
+  --on-partner: var(--celadon-on);
+  --partner-deep: var(--celadon-700);
+  --partner-tint: var(--celadon-100);
+  --partner-ground: var(--celadon-700);
+  --on-partner-ground: var(--neutral-0);
+  --nav-active: var(--terracotta-300);
+  --on-nav-active: var(--neutral-900);
+  --cook-mark: var(--white-a70);
+  --pin-locked: var(--neutral-800);
+  --pin-locked-edge: var(--neutral-400);
+  --stamp-bg: var(--neutral-50);
+  --stamp-ink: var(--neutral-850);
+  --rim-copper-hi: #f1c7a6;
+  --rim-copper: #b8703f;
+  --rim-copper-lo: #7e4423;
+  --rim-brass-hi: #e9d3a3;
+  --rim-brass: #b8915a;
+  --rim-brass-lo: #8c6a3c;
+  --rim-silver-hi: #ffffff;
+  --rim-silver: #b9b6b0;
+  --rim-silver-lo: #76726c;
+  --rim-gold-hi: #fff1b8;
+  --rim-gold: #e0b03a;
+  --rim-gold-lo: #9a6e10;
+  --rim-glaze-hi: #bfe3d2;
+  --rim-glaze: #4e7d69;
+  --rim-glaze-lo: #2c4a3e;
+  --shadow-plate: 0 18px 22px -16px rgba(70, 45, 25, 0.3), 0 2px 4px rgba(0, 0, 0, 0.08), inset 0 -3px 6px rgba(0, 0, 0, 0.06), inset 0 2px 2px rgba(255, 255, 255, 0.5);
+  --shadow-well: inset 0 3px 6px rgba(90, 60, 35, 0.22), 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shadow-well-inner: inset 0 4px 8px rgba(90, 60, 35, 0.22);
+  --shadow-medal: 0 14px 18px -14px rgba(70, 45, 25, 0.3), inset 0 -2px 5px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  --shadow-fab: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  --shadow-sheet: 0 -10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-share: 0 18px 40px -18px rgba(40, 25, 15, 0.45);
+  --shadow-object: 0 4px 8px rgba(0, 0, 0, 0.2);
+  --photo-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+[data-theme="dark"] {
+  --bg: var(--neutral-900);
+  --surface: var(--neutral-800);
+  --field: var(--neutral-850);
+  --input-bg: var(--neutral-850);
+  --text: var(--neutral-75);
+  --text-muted: var(--neutral-300);
+  --line: var(--neutral-750);
+  --border: var(--neutral-450);
+  --focus: var(--neutral-75);
+  --nav-bg: var(--neutral-850);
+  --nav-text: var(--neutral-300);
+  --error: #f29a86;
+  --scrim: var(--charcoal-a50);
+  --plate-band: var(--neutral-700);
+  --plate-glaze: #3b3631;
+  --plate-glaze-edge: #2b2723;
+  --me: var(--terracotta-300);
+  --on-me: var(--neutral-900);
+  --me-deep: var(--terracotta-300);
+  --me-tint: var(--terracotta-900);
+  --me-ground: var(--terracotta-900);
+  --on-me-ground: var(--neutral-75);
+  --partner: var(--celadon-300);
+  --on-partner: var(--neutral-900);
+  --partner-deep: var(--celadon-300);
+  --partner-tint: var(--celadon-900);
+  --partner-ground: var(--celadon-900);
+  --on-partner-ground: var(--neutral-75);
+  --nav-active: var(--terracotta-300);
+  --on-nav-active: var(--neutral-900);
+  --cook-mark: var(--me);
+  --pin-locked: var(--neutral-800);
+  --pin-locked-edge: var(--neutral-400);
+  --stamp-bg: var(--neutral-50);
+  --stamp-ink: var(--neutral-850);
+  --shadow-plate: 0 18px 22px -16px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.08), inset 0 -3px 6px rgba(0, 0, 0, 0.06), inset 0 2px 2px rgba(255, 255, 255, 0.5);
+  --shadow-well: inset 0 3px 6px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shadow-well-inner: inset 0 4px 8px rgba(0, 0, 0, 0.5);
+  --shadow-medal: 0 14px 18px -14px rgba(0, 0, 0, 0.6), inset 0 -2px 5px rgba(0, 0, 0, 0.06);
+}
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-30: 120px;
+  --radius-2xs: 4px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-3xl: 44px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-24: 24px;
+  --text-30: 30px;
+  --text-34: 34px;
+  --text-38: 38px;
+  --text-44: 44px;
+  --text-56: 56px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  --weight-display: 850;
+  --weight-black: 900;
+  --leading-none: 1;
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.35;
+  --leading-relaxed: 1.45;
+  --tracking-tightest: -0.04em;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-caps: 0.08em;
+  --tracking-wide: 0.12em;
+  --target: 44px;
+  --nav-height: 64px;
+  --cook-nav-height: 80px;
+  --plate: 138px;
+  --dur-press: 80ms;
+  --dur-quick: 160ms;
+  --dur-settle: 240ms;
+  --dur-celebrate: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.display-xl { font-family: var(--font-sans); font-size: 56px; line-height: 1; font-weight: 850; letter-spacing: -0.04em; }
+.display-l { font-family: var(--font-sans); font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+.display { font-family: var(--font-sans); font-size: 38px; line-height: 1.05; font-weight: 850; letter-spacing: -0.04em; }
+.title { font-family: var(--font-sans); font-size: 34px; line-height: 1.05; font-weight: 850; letter-spacing: -0.03em; }
+.title-s { font-family: var(--font-sans); font-size: 30px; line-height: 1.05; font-weight: 850; letter-spacing: -0.03em; }
+.heading { font-family: var(--font-sans); font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+.subheading { font-family: var(--font-sans); font-size: 20px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+.card-title { font-family: var(--font-sans); font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.plate-title { font-family: var(--font-sans); font-size: 15px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.cook-step { font-family: var(--font-sans); font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
+.amount { font-family: var(--font-sans); font-size: 17px; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
+.lead { font-family: var(--font-sans); font-size: 16px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
+.button { font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; letter-spacing: 0; }
+.button-s { font-family: var(--font-sans); font-size: 14px; line-height: 1.25; font-weight: 700; letter-spacing: 0; }
+.chip { font-family: var(--font-sans); font-size: 14px; line-height: 1.35; font-weight: 600; letter-spacing: 0; }
+.meta { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }
+.eyebrow { font-family: var(--font-sans); font-size: 13px; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 1.35; font-weight: 400; letter-spacing: 0; }
+.tab-label { font-family: var(--font-sans); font-size: 11px; line-height: 1.25; font-weight: 600; letter-spacing: 0; }
+.share-label { font-family: var(--font-sans); font-size: 10px; line-height: 1.25; font-weight: 700; letter-spacing: 0.08em; }
