@@ -69,7 +69,7 @@ export default function AskStep({ recipe, steps, ingredients, factor, system, se
       <div aria-live="polite">
         {stepAnswers.map((item, index) => (
           <div key={index} className="answer">
-            <p style={{ fontWeight: 600 }}>{item.question}</p>
+            <p style={{ fontWeight: 'var(--weight-semibold)' }}>{item.question}</p>
             {item.error ? <p className="error">{item.error}</p> : <p style={{ margin: 0 }}>{item.answer}</p>}
           </div>
         ))}

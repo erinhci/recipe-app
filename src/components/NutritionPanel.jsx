@@ -21,7 +21,7 @@ function NutrientTable({ caption, values }) {
       <tbody>
         {NUTRIENTS.map((n) => (
           <tr key={n.key}>
-            <th scope="row" style={{ fontWeight: 400 }}>
+            <th scope="row" style={{ fontWeight: 'var(--weight-regular)' }}>
               {n.label}
             </th>
             <td className="num" style={{ fontWeight: n.key === 'calories' || n.key === 'protein_g' ? 600 : 400 }}>
@@ -122,7 +122,7 @@ export default function NutritionPanel({ recipe, ingredients, member, online, sh
 
       <details className="card">
         <summary>Portions and breakdown</summary>
-        <p style={{ margin: 'var(--space-3) 0 var(--space-1)', fontWeight: 600 }}>How much you ate</p>
+        <p style={{ margin: 'var(--space-3) 0 var(--space-1)', fontWeight: 'var(--weight-semibold)' }}>How much you ate</p>
         <div className="stepper" role="group" aria-label="How much you ate" style={{ marginBottom: 'var(--space-3)' }}>
           <button
             className="btn btn-secondary"
@@ -133,7 +133,7 @@ export default function NutritionPanel({ recipe, ingredients, member, online, sh
           >
             −
           </button>
-          <p style={{ margin: 0, fontWeight: 600 }} aria-live="polite">
+          <p style={{ margin: 0, fontWeight: 'var(--weight-semibold)' }} aria-live="polite">
             {servingText(eaten)}
           </p>
           <button className="btn btn-secondary" type="button" onClick={() => setEaten((n) => n + 0.5)} aria-label="Half a serving more">

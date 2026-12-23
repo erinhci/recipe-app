@@ -43,7 +43,7 @@ export default function WhatsNew() {
       <h2 id="whats-new-heading" style={{ fontSize: 'var(--text-lead)', margin: '0 0 var(--space-2)' }}>
         Updated to version {current.version}
       </h2>
-      <div style={{ maxHeight: '40vh', overflowY: 'auto', fontWeight: 400 }}>
+      <div style={{ maxHeight: '40vh', overflowY: 'auto', fontWeight: 'var(--weight-regular)' }}>
         {newer.map((release) => (
           <div key={release.version}>
             {newer.length > 1 && (

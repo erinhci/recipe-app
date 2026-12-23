@@ -565,7 +565,7 @@ export default function Stats() {
         <h2 id="cuisines-heading" style={{ marginBottom: 0 }}>
           Cuisines
         </h2>
-        <p className="hint" style={{ marginTop: 2 }}>
+        <p className="hint" style={{ marginTop: 'var(--space-0-5)' }}>
           Share of all meals.
         </p>
         <ShareList
@@ -585,7 +585,7 @@ export default function Stats() {
           <h2 id="ingredients-heading" style={{ marginBottom: 0 }}>
             Top ingredients
           </h2>
-          <p className="hint" style={{ marginTop: 2 }}>
+          <p className="hint" style={{ marginTop: 'var(--space-0-5)' }}>
             Bigger means it was in more meals.
           </p>
           {/* A mosaic of tiles in rank order: the top ingredient gets the

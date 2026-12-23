@@ -16,7 +16,7 @@ export default function OriginalPanel({ originals }) {
 
   return (
     <details className="card" open>
-      <summary style={{ fontWeight: 600, minHeight: 'var(--target)', display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+      <summary style={{ fontWeight: 'var(--weight-semibold)', minHeight: 'var(--target)', display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
         Original
       </summary>
       {originals.kind === 'url' && (
@@ -38,7 +38,7 @@ export default function OriginalPanel({ originals }) {
             key={item.url}
             src={item.url}
             alt={`Original recipe, image ${index + 1} of ${urls.length}`}
-            style={{ width: '100%', height: 'auto', display: 'block', marginBottom: 'var(--space-3)', borderRadius: 'var(--radius)' }}
+            style={{ width: '100%', height: 'auto', display: 'block', marginBottom: 'var(--space-3)', borderRadius: 'var(--radius-lg)' }}
           />
         ),
       )}

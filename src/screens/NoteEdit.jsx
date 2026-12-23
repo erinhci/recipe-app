@@ -240,7 +240,7 @@ export default function NoteEdit() {
                 {item.after !== null && (
                   <p style={{ margin: 0 }}>
                     <strong>After: </strong>
-                    <ins style={{ textDecoration: 'none', fontWeight: 600 }}>{item.after}</ins>
+                    <ins style={{ textDecoration: 'none', fontWeight: 'var(--weight-semibold)' }}>{item.after}</ins>
                   </p>
                 )}
                 {item.needsReview && <p className="error" style={{ margin: 'var(--space-2) 0 0' }}>No amount. Check this line.</p>}

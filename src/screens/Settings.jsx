@@ -55,7 +55,7 @@ function SyncProblem() {
   if (state !== 'error') return null
   const network = /fetch|network|load failed/i.test(String(error))
   return (
-    <p className="notice-line notice" style={{ padding: 'var(--space-3) var(--space-4)', borderRadius: 'var(--radius)' }}>
+    <p className="notice-line notice" style={{ padding: 'var(--space-3) var(--space-4)', borderRadius: 'var(--radius-lg)' }}>
       {network
         ? "Couldn’t reach the server. Changes are saved on this phone and will sync when the connection is back."
         : `Some changes didn’t sync. Try the sync button; if it keeps happening, tell us this: ${String(error)}`}
@@ -279,7 +279,7 @@ export default function Settings() {
             <summary>Earlier versions</summary>
             {releases.slice(1).map((release) => (
               <div key={release.version} style={{ marginBottom: 'var(--space-3)' }}>
-                <p style={{ margin: 0, fontWeight: 600 }}>
+                <p style={{ margin: 0, fontWeight: 'var(--weight-semibold)' }}>
                   {release.version} <span className="hint">· {releaseDate(release)}</span>
                 </p>
                 <ul style={{ paddingLeft: 'var(--space-6)', margin: 'var(--space-1) 0 0' }}>

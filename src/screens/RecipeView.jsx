@@ -287,7 +287,7 @@ export default function RecipeView() {
             >
               −
             </button>
-            <p className="num" style={{ margin: 0, fontWeight: 600 }} aria-live="polite">
+            <p className="num" style={{ margin: 0, fontWeight: 'var(--weight-semibold)' }} aria-live="polite">
               {servings} {Number(servings) === 1 ? 'serving' : 'servings'}
             </p>
             <button
@@ -492,8 +492,8 @@ export default function RecipeView() {
             {history.map((meal) => (
               <li key={meal.key}>
                 <span>
-                  <span style={{ display: 'block', fontWeight: 600 }}>
-                    {formatDay(meal.cooked_on)} <span className="hint" style={{ fontWeight: 400 }}>· {loggedByNames(meal)}</span>
+                  <span style={{ display: 'block', fontWeight: 'var(--weight-semibold)' }}>
+                    {formatDay(meal.cooked_on)} <span className="hint" style={{ fontWeight: 'var(--weight-regular)' }}>· {loggedByNames(meal)}</span>
                   </span>
                   <MealDetails recipe={recipe} meal={meal} changes={notes.filter((n) => n.cooked_on === meal.cooked_on)} online={online} />
                   <span className="meal-photos">

@@ -18,7 +18,7 @@ export default function Working({ label, typical, detail, slowAfter = 20 }) {
     <div className="working" aria-busy="true">
       <span className="spinner" aria-hidden="true" />
       <div>
-        <p role="status" style={{ margin: 0, fontWeight: 600 }}>
+        <p role="status" style={{ margin: 0, fontWeight: 'var(--weight-semibold)' }}>
           {label}
           {slow && <span> Taking longer than usual. Gemini may be busy; you can keep waiting.</span>}
         </p>

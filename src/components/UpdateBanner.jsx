@@ -72,7 +72,7 @@ export default function UpdateBanner() {
     <div className="update-banner" role="status">
       <span>
         {next ? `Version ${next.version} is ready` : 'A new version of the app is ready'}
-        {next?.notes?.[0] && <span style={{ display: 'block', fontWeight: 400 }}>{next.notes[0]}</span>}
+        {next?.notes?.[0] && <span style={{ display: 'block', fontWeight: 'var(--weight-regular)' }}>{next.notes[0]}</span>}
       </span>
       <div className="actions" style={{ margin: 0 }}>
         <button className="btn btn-secondary" type="button" onClick={() => setDismissed(true)}>
